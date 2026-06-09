@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeciCred | Marketplace de microcreditos</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">V</div>
+          <div>
+            <strong>VeciCred</strong>
+            <span>Credito comunitario</span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Navegacion principal">
+          <button class="nav-item is-active" data-view="marketplace">
+            <span aria-hidden="true">▦</span>
+            Marketplace
+          </button>
+          <button class="nav-item" data-view="detalle">
+            <span aria-hidden="true">◉</span>
+            Detalle solicitud
+          </button>
+          <button class="nav-item" data-view="invertir">
+            <span aria-hidden="true">$</span>
+            Invertir
+          </button>
+          <button class="nav-item" data-view="inversiones">
+            <span aria-hidden="true">↗</span>
+            Mis inversiones
+          </button>
+          <button class="nav-item" data-view="clientes">
+            <span aria-hidden="true">CL</span>
+            Clientes
+          </button>
+          <button class="nav-item" data-view="socios">
+            <span aria-hidden="true">SP</span>
+            Socios
+          </button>
+          <button class="nav-item" data-view="solicitar">
+            <span aria-hidden="true">+P</span>
+            Solicitar prestamo
+          </button>
+          <button class="nav-item" data-view="cambio">
+            <span aria-hidden="true">FX</span>
+            Cambio USD
+          </button>
+          <button class="nav-item" data-view="ranking">
+            <span aria-hidden="true">★</span>
+            Ranking
+          </button>
+          <button class="nav-item" data-view="rendimientos">
+            <span aria-hidden="true">⌁</span>
+            Rendimientos
+          </button>
+        </nav>
+
+        <div class="profile-tile">
+          <span class="eyebrow">Socio prestamista</span>
+          <strong>Sergio Alvarez</strong>
+          <div class="rank-line">
+            <span class="rank-badge rank-b">🥈 Ranking B</span>
+            <span>640 pts</span>
+          </div>
+          <div class="progress">
+            <span style="width: 68%"></span>
+          </div>
+          <small>160 puntos para Ranking A</small>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <span class="eyebrow">Marketplace P2P</span>
+            <h1>VeciCred</h1>
+          </div>
+          <div class="summary-strip">
+            <div>
+              <span>Fondos disponibles</span>
+              <strong>1.350.000 COPM</strong>
+            </div>
+            <div>
+              <span>Trust Score</span>
+              <strong>86/100</strong>
+            </div>
+            <div>
+              <span>Ganancia estimada</span>
+              <strong>132.400 COPM</strong>
+            </div>
+          </div>
+        </header>
+
+        <section id="marketplace" class="view is-visible">
+          <div class="section-heading">
+            <div>
+              <h2>Marketplace de prestamos</h2>
+              <p>Solicitudes abiertas para financiar total o parcialmente.</p>
+            </div>
+            <div class="filters" role="group" aria-label="Filtros de ranking">
+              <button class="chip is-selected" data-rank-filter="all">Todos</button>
+              <button class="chip" data-rank-filter="A">Ranking A</button>
+              <button class="chip" data-rank-filter="B">Ranking B</button>
+              <button class="chip" data-rank-filter="C">Ranking C</button>
+            </div>
+          </div>
+
+          <div class="loan-grid" id="loanGrid"></div>
+        </section>
+
+        <section id="detalle" class="view">
+          <div class="split-layout">
+            <article class="panel detail-panel">
+              <div class="detail-top">
+                <div>
+                  <span class="eyebrow">Solicitud seleccionada</span>
+                  <h2 id="detailName">Mariana Torres</h2>
+                </div>
+                <span id="detailRank" class="rank-badge rank-b">🥈 Ranking B</span>
+              </div>
+              <div class="amount-row">
+                <div>
+                  <span>Monto solicitado</span>
+                  <strong id="detailAmount">500.000 COPM</strong>
+                </div>
+                <div>
+                  <span>Financiado</span>
+                  <strong id="detailFunded">72%</strong>
+                </div>
+                <div>
+                  <span>Plazo</span>
+                  <strong id="detailTerm">6 meses</strong>
+                </div>
+              </div>
+              <div class="progress large">
+                <span id="detailProgress" style="width: 72%"></span>
+              </div>
+              <dl class="info-list">
+                <div>
+                  <dt>Motivo</dt>
+                  <dd id="detailPurpose">Compra de inventario para tienda de barrio.</dd>
+                </div>
+                <div>
+                  <dt>Historial de pagos</dt>
+                  <dd id="detailHistory">4 prestamos completados, 0 retrasos.</dd>
+                </div>
+                <div>
+                  <dt>Trust Score</dt>
+                  <dd id="detailScore">82/100</dd>
+                </div>
+              </dl>
+            </article>
+
+            <aside class="panel">
+              <h3>Participacion actual</h3>
+              <div class="contributors" id="contributors"></div>
+              <button class="primary-action" data-jump="invertir">Financiar solicitud</button>
+            </aside>
+          </div>
+        </section>
+
+        <section id="invertir" class="view">
+          <div class="split-layout">
+            <article class="panel invest-panel">
+              <div id="investmentForm">
+              <span class="eyebrow">Invertir en prestamo</span>
+              <h2>Aportar fondos a la solicitud</h2>
+              <p id="investLoanName">Mariana Torres · Faltan 140.000 COPM</p>
+              <label class="field">
+                <span>Monto a invertir</span>
+                <input id="investmentAmount" type="number" min="50000" step="10000" value="140000" />
+              </label>
+              <div class="quick-amounts">
+                <button data-amount="50000">50.000</button>
+                <button data-amount="100000">100.000</button>
+                <button data-amount="200000">200.000</button>
+                <button data-complete="true">Completar</button>
+              </div>
+              <div class="investment-preview">
+                <div>
+                  <span>Retorno estimado</span>
+                  <strong id="estimatedReturn">18.200 COPM</strong>
+                </div>
+                <div>
+                  <span>Puntos potenciales</span>
+                  <strong id="estimatedPoints">+15 pts</strong>
+                </div>
+              </div>
+              <div id="concentrationWarning" class="alert-warning" style="display:none">
+                <strong>Advertencia:</strong> Estas concentrando mas del 70% del monto restante
+                en un solo deudor. Considera una inversion parcial para diversificar.
+              </div>
+              <ul id="investmentErrors" class="error-list" style="display:none"></ul>
+              <button class="primary-action" onclick="confirmInvestment()">Confirmar inversion</button>
+              </div>
+              <div id="investmentConfirmation" class="confirmation-panel" style="display:none"></div>
+            </article>
+            <aside class="panel rules-panel">
+              <div class="modality-tag">Modalidad 1 - Inversion directa</div>
+              <h3>Como funciona</h3>
+              <ul class="clean-list">
+                <li>Eliges un prestamo especifico del marketplace y aportas el monto que decidas.</li>
+                <li>El rendimiento estimado es del 13% anual sobre tu aporte.</li>
+                <li>Ganas +15 puntos de confianza cuando el prestamo es pagado correctamente.</li>
+                <li>El riesgo esta concentrado en el deudor elegido. Evalua bien el perfil.</li>
+                <li>Inversion minima: 50.000 COPM. Disponible para Ranking B y A.</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section id="inversiones" class="view">
+          <div class="section-heading">
+            <div>
+              <h2>Mis inversiones</h2>
+              <p>Prestamos financiados y estado de recuperacion.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Ranking</th>
+                  <th>Aporte</th>
+                  <th>Estado</th>
+                  <th>Retorno</th>
+                </tr>
+              </thead>
+              <tbody id="investmentRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="clientes" class="view">
+          <div class="section-heading">
+            <div>
+              <h2>Clientes por ranking</h2>
+              <p>Clientes activos organizados por reputacion, puntos y Trust Score.</p>
+            </div>
+          </div>
+          <div class="directory-grid" id="clientDirectory"></div>
+        </section>
+
+        <section id="socios" class="view">
+          <div class="section-heading">
+            <div>
+              <h2>Socios prestamistas</h2>
+              <p>Prestamistas disponibles para financiar solicitudes del marketplace.</p>
+            </div>
+          </div>
+          <div class="directory-grid" id="lenderDirectory"></div>
+        </section>
+
+        <section id="solicitar" class="view">
+          <div class="section-heading">
+            <div>
+              <h2>Solicitar prestamo productivo</h2>
+              <p>Modalidad B - Tu solicitud se publicara en el marketplace para que socios la financien.</p>
+            </div>
+          </div>
+          <div class="split-layout">
+            <article class="panel loan-request-panel">
+              <span class="eyebrow">Nueva solicitud</span>
+              <h2>Completar solicitud</h2>
+
+              <div class="request-step" id="requestStep1">
+                <h3>Paso 1 - Tu perfil</h3>
+                <div class="field">
+                  <span>Tu nombre</span>
+                  <input id="reqName" type="text" placeholder="Nombre completo" />
+                </div>
+                <div class="field">
+                  <span>Tu ranking actual</span>
+                  <select id="reqRank">
+                    <option value="">Selecciona tu ranking</option>
+                    <option value="C">Ranking C - hasta 100.000 COPM</option>
+                    <option value="B">Ranking B - hasta 500.000 COPM</option>
+                    <option value="A">Ranking A - hasta 2.000.000 COPM</option>
+                  </select>
+                </div>
+                <button class="primary-action" onclick="goToStep(2)">Siguiente</button>
+              </div>
+
+              <div class="request-step" id="requestStep2" style="display:none">
+                <h3>Paso 2 - Datos del prestamo</h3>
+                <div class="field">
+                  <span>Monto solicitado (COPM)</span>
+                  <input id="reqAmount" type="number" min="10000" step="10000" placeholder="Ej: 300000" />
+                </div>
+                <div id="reqLimitHint" class="limit-hint" style="display:none"></div>
+                <div class="field">
+                  <span>Plazo (meses)</span>
+                  <select id="reqTerm">
+                    <option value="">Selecciona el plazo</option>
+                    <option value="3">3 meses</option>
+                    <option value="4">4 meses</option>
+                    <option value="5">5 meses</option>
+                    <option value="6">6 meses</option>
+                    <option value="8">8 meses</option>
+                    <option value="10">10 meses</option>
+                    <option value="12">12 meses</option>
+                  </select>
+                </div>
+                <div style="display:flex;gap:10px">
+                  <button class="secondary-action" onclick="goToStep(1)">Atras</button>
+                  <button class="primary-action" onclick="goToStep(3)">Siguiente</button>
+                </div>
+              </div>
+
+              <div class="request-step" id="requestStep3" style="display:none">
+                <h3>Paso 3 - Proposito del prestamo</h3>
+                <div class="field">
+                  <span>Describe el uso productivo del prestamo</span>
+                  <textarea id="reqPurpose" rows="4"
+                    placeholder="Ej: Compra de herramientas para mi taller de reparacion de motos. Necesito una esmeriladora y un compresor para ampliar los servicios que ofrezco."
+                    style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;resize:vertical"></textarea>
+                </div>
+                <div id="purposeValidation" class="purpose-feedback" style="display:none"></div>
+                <div style="display:flex;gap:10px;margin-top:8px">
+                  <button class="secondary-action" onclick="goToStep(2)">Atras</button>
+                  <button class="primary-action" onclick="submitLoanRequest()">Publicar en marketplace</button>
+                </div>
+              </div>
+
+              <div class="request-step confirmation-panel" id="requestConfirmation" style="display:none">
+                <div class="confirmation-icon">OK</div>
+                <h3>Solicitud publicada</h3>
+                <p id="confirmationSummary"></p>
+                <div class="card-actions" style="justify-content:center">
+                  <button class="secondary-action" data-view="marketplace">Ver en marketplace</button>
+                  <button class="primary-action" onclick="resetLoanRequest()">Nueva solicitud</button>
+                </div>
+              </div>
+
+              <ul id="requestErrors" class="error-list" style="display:none;margin-top:12px"></ul>
+            </article>
+
+            <aside class="panel rules-panel">
+              <div class="modality-tag">Modalidad B - Prestamo productivo</div>
+              <h3>Como funciona</h3>
+              <ul class="clean-list">
+                <li>Tu solicitud queda visible para todos los socios del marketplace.</li>
+                <li>Los socios pueden financiarla total o parcialmente.</li>
+                <li>El proposito debe ser productivo: negocio, herramientas, inventario o expansion.</li>
+                <li>Al pagar correctamente ganas puntos y puedes subir de ranking.</li>
+                <li>El limite de credito depende de tu ranking actual.</li>
+              </ul>
+              <h3 style="margin-top:20px">Limites por ranking</h3>
+              <div class="rank-limits">
+                <div class="rank-limit-row">
+                  <span class="rank-badge rank-c">Ranking C</span>
+                  <strong>100.000 COPM</strong>
+                </div>
+                <div class="rank-limit-row">
+                  <span class="rank-badge rank-b">Ranking B</span>
+                  <strong>500.000 COPM</strong>
+                </div>
+                <div class="rank-limit-row">
+                  <span class="rank-badge rank-a">Ranking A</span>
+                  <strong>2.000.000 COPM</strong>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="cambio" class="view">
+          <div class="section-heading">
+            <div>
+              <h2>Cambio de dolares a COPM</h2>
+              <p>Calcula rapidamente cuanto equivale una inversion en la moneda de la plataforma.</p>
+            </div>
+          </div>
+          <div class="split-layout">
+            <article class="panel exchange-panel">
+              <span class="eyebrow">Conversor</span>
+              <h2>USD a COPM</h2>
+              <div class="converter-grid">
+                <label class="field">
+                  <span>Dolares USD</span>
+                  <input id="usdAmount" type="number" min="0" step="1" value="100" />
+                </label>
+                <label class="field">
+                  <span>Tasa COPM por 1 USD</span>
+                  <input id="exchangeRate" type="number" min="1" step="1" value="4000" />
+                </label>
+              </div>
+              <div class="exchange-result">
+                <span>Resultado estimado</span>
+                <strong id="copmResult">400.000 COPM</strong>
+              </div>
+            </article>
+            <aside class="panel rules-panel">
+              <h3>Uso en la plataforma</h3>
+              <ul class="clean-list">
+                <li>La tasa es editable para simular distintos escenarios.</li>
+                <li>Los socios pueden calcular cuanto depositar antes de financiar.</li>
+                <li>Los montos de prestamos siguen mostrandose en COPM.</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section id="ranking" class="view">
+          <div class="section-heading">
+            <div>
+              <h2>Ranking y reputacion</h2>
+              <p>Cada usuario inicia en C y asciende con puntos de confianza.</p>
+            </div>
+          </div>
+          <div class="rank-grid">
+            <article class="rank-card rank-card-c">
+              <span class="rank-badge rank-c">🥉 Ranking C</span>
+              <strong>0 - 299 puntos</strong>
+              <p>Limites basicos y menor visibilidad.</p>
+              <small>Credito hasta 100.000 COPM</small>
+            </article>
+            <article class="rank-card rank-card-b">
+              <span class="rank-badge rank-b">🥈 Ranking B</span>
+              <strong>300 - 799 puntos</strong>
+              <p>Mayor limite, mas oportunidades y mas confianza.</p>
+              <small>Credito hasta 500.000 COPM</small>
+            </article>
+            <article class="rank-card rank-card-a">
+              <span class="rank-badge rank-a">🏆 Ranking A</span>
+              <strong>800+ puntos</strong>
+              <p>Maximo limite, prioridad e insignia premium.</p>
+              <small>Credito hasta 2.000.000 COPM</small>
+            </article>
+          </div>
+          <div class="panel reputation-panel" style="margin-top:16px">
+            <div>
+              <span class="eyebrow">Tu progreso actual</span>
+              <h3 id="rankProgressPoints">640</h3>
+              <p>puntos de confianza acumulados</p>
+              <small id="rankProgressHint">160 puntos para Ranking A</small>
+            </div>
+            <div class="progress-stack">
+              <div>
+                <span>Puntos de confianza (Ranking)</span>
+                <div class="progress large">
+                  <span id="rankProgressBar" style="width:68%"></span>
+                </div>
+              </div>
+              <div>
+                <span>Trust Score <strong id="rankTrustValue">86/100</strong></span>
+                <div class="progress large success">
+                  <span id="rankTrustScore" style="width:86%"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:16px">
+            <h3>Como se ganan puntos de confianza</h3>
+            <p>Los puntos son permanentes y determinan tu ranking.</p>
+            <table style="min-width:auto">
+              <thead>
+                <tr>
+                  <th>Evento</th>
+                  <th>Puntos</th>
+                  <th>Aplica a</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Completar un prestamo sin retraso</td><td>+100</td><td>Clientes</td></tr>
+                <tr><td>Mes sin retraso en cuota activa</td><td>+25</td><td>Clientes</td></tr>
+                <tr><td>Prestamo financiado completado con exito</td><td>+15</td><td>Socios</td></tr>
+                <tr><td>Perfil verificado completo</td><td>+5</td><td>Todos</td></tr>
+                <tr><td>Primera solicitud publicada (Modalidad B)</td><td>+5</td><td>Clientes</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel" style="margin-top:16px">
+            <h3>Como cambia el Trust Score</h3>
+            <p>El Trust Score es dinamico (0-100) y determina tus condiciones de credito.</p>
+            <table style="min-width:auto">
+              <thead>
+                <tr>
+                  <th>Evento</th>
+                  <th>Impacto</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Cuota pagada en fecha exacta</td><td style="color:var(--green)">+3 pts</td></tr>
+                <tr><td>Actividad mensual en la plataforma</td><td style="color:var(--green)">+1 pt</td></tr>
+                <tr><td>Cuota con 1-7 dias de retraso</td><td style="color:var(--orange)">-10 pts</td></tr>
+                <tr><td>Cuota con 8-30 dias de retraso</td><td style="color:var(--orange)">-25 pts</td></tr>
+                <tr><td>Incumplimiento total de cuota</td><td style="color:#c0392b">-50 pts</td></tr>
+                <tr><td>Solicitud rechazada por proposito invalido</td><td style="color:var(--orange)">-5 pts</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="rendimientos" class="view">
+          <div class="section-heading">
+            <div>
+              <h2>Historial de rendimientos</h2>
+              <p>Ganancias recibidas por prestamos pagados correctamente.</p>
+            </div>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric">
+              <span>Total invertido</span>
+              <strong>2.400.000 COPM</strong>
+            </div>
+            <div class="metric">
+              <span>Rendimiento recibido</span>
+              <strong>284.600 COPM</strong>
+            </div>
+            <div class="metric">
+              <span>Prestamos exitosos</span>
+              <strong>11</strong>
+            </div>
+          </div>
+          <div class="yield-list" id="yieldList"></div>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
