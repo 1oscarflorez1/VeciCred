@@ -58,6 +58,15 @@
             <span aria-hidden="true">⌁</span>
             Rendimientos
           </button>
+          <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 8px 0; width: 100%;" />
+          <button class="nav-item" data-view="configuracion">
+            <span aria-hidden="true">⚙</span>
+            Configuracion
+          </button>
+          <button class="nav-item" onclick="alert('Cerrando sesion...')" style="color: #ff8c8c;">
+            <span aria-hidden="true">🚪</span>
+            Cerrar sesion
+          </button>
         </nav>
 
         <div class="profile-tile">
@@ -522,6 +531,17 @@
             </div>
           </div>
           <div class="yield-list" id="yieldList"></div>
+        </section>
+        <section id="configuracion" class="view">
+          <div class="section-heading">
+            <div>
+              <h2>Configuracion de cuenta</h2>
+              <p>Opciones generales, notificaciones y seguridad de tu perfil.</p>
+            </div>
+          </div>
+          <div class="panel" style="display: grid; gap: 16px;">
+            <p><strong>Proximamente:</strong> Aqui podras ajustar tus metodos de pago, preferencias de notificaciones, y configuracion de privacidad.</p>
+          </div>
         </section>
       </main>
     </div>
